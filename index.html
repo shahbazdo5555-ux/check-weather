@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>weatherNow · responsive aura</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="glass-panel">
+    <div class="app-header">
+      <i class="fas fa-cloud-moon"></i>
+      <h1>weatherNow</h1>
+    </div>
+
+    <!-- search row - fully responsive -->
+    <div class="search-row">
+      <div class="input-wrapper">
+        <i class="fas fa-map-pin"></i>
+        <input type="text" id="cityInput" placeholder="Berlin, Paris, Tokyo..." value="London">
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="searchBtn"><i class="fas fa-magnifying-glass"></i> Search</button>
+        <button class="btn btn-location" id="locationBtn"><i class="fas fa-location-crosshairs"></i> My
+          location</button>
+      </div>
+    </div>
+
+    <!-- dynamic content -->
+    <div class="weather-display" id="weatherDisplay">
+      <!-- loading state (visible by default) -->
+      <div class="loading-indicator" id="loadingIndicator">
+        <i class="fas fa-circle-notch fa-spin"></i>
+        <span>catching clouds ...</span>
+      </div>
+
+      <!-- error message (hidden by default) -->
+      <div class="error-box hidden" id="errorMessage">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span id="errorText">Something went wrong</span>
+      </div>
+
+      <!-- weather card (hidden by default) -->
+      <div class="weather-card hidden" id="weatherCard">
+        <div class="city-name">
+          <span id="cityName">London</span>
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+
+        <div class="main-weather">
+          <div class="temp-section">
+            <span class="temp-number" id="temperature">18</span>
+            <span class="temp-unit">°C</span>
+          </div>
+          <div class="weather-icon">
+            <img id="weatherIcon" src="https://openweathermap.org/img/wn/10d@4x.png" alt="weather icon">
+            <div class="weather-desc" id="description">scattered clouds</div>
+          </div>
+        </div>
+
+        <!-- responsive 2x2 grid (1 column on <360px) -->
+        <div class="details-grid">
+          <div class="detail-card">
+            <i class="fa-solid fa-droplet"></i>
+            <span class="detail-label">humidity</span>
+            <span class="detail-value" id="humidity">82<span class="detail-unit">%</span></span>
+          </div>
+          <div class="detail-card">
+            <i class="fa-solid fa-wind"></i>
+            <span class="detail-label">wind</span>
+            <span class="detail-value" id="windSpeed">4.2<span class="detail-unit">m/s</span></span>
+          </div>
+          <div class="detail-card">
+            <i class="fa-solid fa-temperature-low"></i>
+            <span class="detail-label">feels like</span>
+            <span class="detail-value" id="feelsLike">17<span class="detail-unit">°C</span></span>
+          </div>
+          <div class="detail-card">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span class="detail-label">pressure</span>
+            <span class="detail-value" id="pressure">1012<span class="detail-unit">hPa</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="attribution">
+      <i class="fa-regular fa-star"></i> open data · mobile ready
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <!-- font awesome 6 icons used -->
+</body>
+
+</html>

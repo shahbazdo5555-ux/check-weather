@@ -1,0 +1,447 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b1c2f 0%, #1b3b4f 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      position: relative;
+    }
+
+    /* animated overlay (subtle) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 215, 0, 0.03) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* main glass container — fully responsive */
+    .glass-panel {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(20, 35, 48, 0.7);
+      backdrop-filter: blur(18px) saturate(200%);
+      -webkit-backdrop-filter: blur(18px) saturate(200%);
+      border-radius: 2.2rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.2s ease;
+      z-index: 2;
+    }
+
+    /* extra small devices tweaks */
+    @media (max-width: 420px) {
+      .glass-panel {
+        padding: 1.3rem 1rem;
+        border-radius: 2rem;
+      }
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .app-header i {
+      font-size: 2.2rem;
+      background: linear-gradient(135deg, #f5e56b, #f9c74f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 8px #00000040);
+    }
+
+    .app-header h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #f0f3fa, #d4e0f0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0, 10, 20, 0.5);
+    }
+
+    /* search row — mobile first */
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-wrapper {
+      flex: 1 1 220px;
+      display: flex;
+      background: rgba(10, 25, 35, 0.7);
+      border-radius: 3rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.1rem 0.1rem 0.1rem 1.5rem;
+      align-items: center;
+      transition: border 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(5px);
+      min-width: 180px;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #ffd966;
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+    }
+
+    .input-wrapper i {
+      color: #a0c0d0;
+      font-size: 1rem;
+      margin-right: 0.4rem;
+    }
+
+    #cityInput {
+      background: transparent;
+      border: none;
+      padding: 0.9rem 0.5rem 0.9rem 0;
+      width: 100%;
+      font-size: 1rem;
+      color: #f0f6fc;
+      outline: none;
+    }
+
+    #cityInput::placeholder {
+      color: #7f9faf;
+      font-weight: 300;
+      font-size: 0.95rem;
+    }
+
+    /* button group — always stacked on narrow screens */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      width: 100%;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 3rem;
+      padding: 0 1.5rem;
+      height: 3.2rem;
+      font-weight: 500;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #2b404e;
+      color: #e9f2f5;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 6px 12px rgba(0, 15, 25, 0.6);
+      border: 1px solid rgba(255, 255, 240, 0.05);
+      letter-spacing: 0.2px;
+      flex: 1 1 auto;
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #3a6b89, #1e4b63);
+      border: 1px solid #5f9db2;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:active {
+      background: linear-gradient(145deg, #4682a0, #265f7a);
+      transform: translateY(-2px);
+    }
+
+    .btn-location {
+      background: rgba(35, 60, 70, 0.9);
+      border: 1px solid #5f9db2;
+    }
+
+    .btn-location:hover,
+    .btn-location:active {
+      background: #2f5568;
+      transform: translateY(-2px);
+    }
+
+    .btn i {
+      font-size: 1.1rem;
+    }
+
+    /* make buttons full width on very tiny */
+    @media (max-width: 440px) {
+      .btn {
+        flex: 1 1 100%;
+      }
+
+      .search-row {
+        flex-direction: column;
+      }
+
+      .input-wrapper {
+        width: 100%;
+      }
+    }
+
+    /* weather display */
+    .weather-display {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .loading-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 3rem 1rem;
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 2rem;
+      backdrop-filter: blur(5px);
+      color: #c6deed;
+    }
+
+    .loading-indicator i {
+      font-size: 2.5rem;
+      color: #f9c74f;
+    }
+
+    .error-box {
+      background: rgba(180, 70, 70, 0.25);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 140, 120, 0.5);
+      color: #ffcfc2;
+      padding: 1.3rem 1.2rem;
+      border-radius: 2rem;
+      text-align: center;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      box-shadow: 0 8px 18px #27000030;
+      word-break: break-word;
+    }
+
+    .error-box i {
+      font-size: 1.6rem;
+      color: #ff9e8f;
+      flex-shrink: 0;
+    }
+
+    /* weather card — ultra flexible */
+    .weather-card {
+      background: rgba(16, 34, 45, 0.5);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      padding: 1.8rem 1.2rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 30px -12px #00000080;
+      animation: floatIn 0.4s ease-out;
+      width: 100%;
+    }
+
+    @keyframes floatIn {
+      0% {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .city-name {
+      font-size: 2rem;
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 4px 10px #00000050;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      word-break: break-word;
+      padding-right: 0.5rem;
+    }
+
+    .city-name i {
+      font-size: 1.5rem;
+      color: #f5e56b;
+      opacity: 0.9;
+    }
+
+    /* main weather row — stacked on mobile */
+    .main-weather {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 0.8rem 0 1.2rem;
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 2rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid rgba(255, 255, 200, 0.1);
+      gap: 0.8rem;
+    }
+
+    .temp-section {
+      display: flex;
+      align-items: baseline;
+      gap: 0.1rem;
+      flex-wrap: wrap;
+    }
+
+    .temp-number {
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 8px 18px #00000060;
+    }
+
+    .temp-unit {
+      font-size: 2.4rem;
+      color: #c0d8e8;
+      font-weight: 300;
+    }
+
+    .weather-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .weather-icon img {
+      width: 90px;
+      height: 90px;
+      filter: drop-shadow(0 8px 12px #00000070) brightness(1.1);
+    }
+
+    .weather-desc {
+      text-transform: capitalize;
+      font-size: 1.2rem;
+      color: #e6f2ff;
+      font-weight: 400;
+      margin-top: -0.3rem;
+      text-align: center;
+    }
+
+    /* responsive grid — turns into 2 columns, then 1 on very small */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.7rem;
+      margin-top: 1.8rem;
+    }
+
+    @media (max-width: 360px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+
+      .temp-number {
+        font-size: 3.8rem;
+      }
+
+      .city-name {
+        font-size: 1.8rem;
+      }
+    }
+
+    .detail-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(3px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 1.5rem;
+      padding: 1rem 0.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: 0.2s;
+    }
+
+    .detail-card:active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .detail-card i {
+      font-size: 1.8rem;
+      color: #fedb82;
+      margin-bottom: 0.4rem;
+      filter: drop-shadow(0 2px 4px black);
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 300;
+      color: #adc9e0;
+    }
+
+    .detail-value {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: white;
+      line-height: 1.3;
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .detail-unit {
+      font-size: 0.85rem;
+      color: #a0bace;
+      margin-left: 2px;
+    }
+
+    .attribution {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      color: #8aaec2;
+      letter-spacing: 0.3px;
+    }
+
+    .attribution a {
+      color: #f5c45e;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* touch-friendly tweaks */
+    button,
+    .btn {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    input,
+    button {
+      font-size: 16px;
+      /* prevents zoom on iOS */
+    }
